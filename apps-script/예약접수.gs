@@ -3,6 +3,7 @@
 
 const 알림메일 = 'minjiyourfriend@gmail.com';
 const 탭이름 = '예약';
+const 시트ID = '1y9U-5JL7J4v6vuWjusOi7kAto9geqGZG0vY_scSJaUk';
 
 function doPost(e) {
   const p = (e && e.parameter) || {};
@@ -14,7 +15,7 @@ function doPost(e) {
   const lock = LockService.getScriptLock();
   lock.waitLock(15000);
   try {
-    const sh = SpreadsheetApp.getActive().getSheetByName(탭이름);
+    const sh = SpreadsheetApp.openById(시트ID).getSheetByName(탭이름);
     // 이름(F열)이 마지막으로 적힌 줄 바로 아래에 추가 → 기존 예약은 절대 건드리지 않음
     const 이름들 = sh.getRange('F2:F' + sh.getMaxRows()).getValues();
     let 마지막 = 0;
@@ -34,7 +35,7 @@ function doPost(e) {
     '이름: ' + p.name + '\n연락처: ' + p.phone + '\n날짜: ' + p.date + ' ' + p.time +
     '\n인원: ' + p.people + '명\n요청사항: ' + (p.request || '-') +
     '\n\n시트 예약 탭에 "문의접수"로 들어갔어요. 확인 후 "예약확정"으로 바꿔 주세요.\n' +
-    SpreadsheetApp.getActive().getUrl());
+    SpreadsheetApp.openById(시트ID).getUrl());
   return 응답(true);
 }
 

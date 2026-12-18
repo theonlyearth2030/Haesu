@@ -54,7 +54,7 @@
 })();
 
 // 홈페이지 예약 문의 → Netlify Forms(메일) + 구글시트(Apps Script)
-var RSV_SHEET_URL = ''; // Apps Script 웹앱 주소
+var RSV_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzZxWB_ahZ2S2en3eMl7sWwclBEoXynAyDJ4HsKKKl7vqTDDP1DXXrOczE-7if2WCYr/exec'; // Apps Script 웹앱 주소
 (function(){
   var f = document.getElementById('rsv-form'); if(!f) return;
   var d = document.getElementById('rs-date');
