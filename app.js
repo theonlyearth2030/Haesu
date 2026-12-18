@@ -5,28 +5,28 @@
   function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML;}
   function $(id){return document.getElementById(id);}
 
-  // 공지 (구글시트 '공지' 탭: A 날짜, B 공지 한 줄)
-  var notice=$('notice'), list=$('notice-list');
-  if(notice&&list){
-    fetch(csvURL('1256404236')).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
-      var rows=parseCSV(t).slice(1).filter(function(r){return r[1]&&r[1].trim();}).slice(0,3);
-      if(!rows.length){notice.hidden=true;return;}
-      list.innerHTML=rows.map(function(r){var d=(r[0]||'').trim();return '<li style="font-size:17px;line-height:1.6">'+(d?'<strong style="color:#EFB52E;margin-right:10px">'+esc(d)+'</strong>':'')+esc(r[1].trim())+'</li>';}).join('');
-    }).catch(function(){});
-  }
-
-  // 후기 (구글시트 '후기' 탭: A 지역·이름, B 별점, C 후기, D 노출 Y/N)
-  var rvList=$('rv-list');
-  if(rvList){
-    fetch(csvURL('1001')).then(function(r){if(!r.ok)throw 0;return r.text();}).then(function(t){
-      var rows=parseCSV(t).slice(1).filter(function(r){return r[0]&&r[2]&&String(r[3]||'Y').trim().toUpperCase()!=='N';});
-      if(!rows.length)return;
-      var sum=0;
-      rvList.innerHTML=rows.map(function(r){var n=Math.max(1,Math.min(5,parseInt(r[1],10)||5));sum+=n;
-        return '<div class="rv" style="background:#F6F7F9;border:1px solid #E3E5EA;border-radius:16px;padding:24px"><strong style="font-size:17px">'+esc(r[0])+'</strong><div style="color:#E0A21B;font-size:18px;margin:6px 0 10px" aria-label="별점 '+n+'점">'+'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)+'</div><p style="margin:0;font-size:17px;line-height:1.8;white-space:pre-wrap">'+esc(r[2])+'</p></div>';}).join('');
-      $('rv-avg').textContent=(sum/rows.length).toFixed(1);$('rv-count').textContent=rows.length;
-    }).catch(function(){});
-  }
+  // 공지·후기: 구글시트 → Apps Script(doGet)로 읽기 (예약 탭은 내보내지 않음)
+  var API='https://script.google.com/macros/s/AKfycbzZxWB_ahZ2S2en3eMl7sWwclBEoXynAyDJ4HsKKKl7vqTDDP1DXXrOczE-7if2WCYr/exec';
+  var notice=$('notice'), list=$('notice-list'), rvList=$('rv-list'), PAGE=5;
+  function stars(v){var n=parseInt(v,10);if(!(n>=1&&n<=5))return '';return '<div style="color:#E0A21B;font-size:18px;margin:6px 0 0" aria-label="별점 '+n+'점">'+'★★★★★'.slice(0,n)+'☆☆☆☆☆'.slice(0,5-n)+'</div>';}
+  function card(r){return '<div class="rv" style="background:#F6F7F9;border:1px solid #E3E5EA;border-radius:16px;padding:24px"><strong style="font-size:17px">'+esc(r[0])+'</strong>'+stars(r[1])+'<p style="margin:10px 0 0;font-size:17px;line-height:1.8;white-space:pre-wrap">'+esc(r[2])+'</p></div>';}
+  fetch(API).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    if(notice&&list){
+      var ns=(d.notice||[]).filter(function(r){return r[1]&&String(r[1]).trim();}).slice(0,3);
+      if(!ns.length){notice.hidden=true;}
+      else list.innerHTML=ns.map(function(r){var t=String(r[0]||'').trim();return '<li style="font-size:17px;line-height:1.6">'+(t?'<strong style="color:#EFB52E;margin-right:10px">'+esc(t)+'</strong>':'')+esc(String(r[1]).trim())+'</li>';}).join('');
+    }
+    var rows=d.reviews||[];
+    if(rvList&&rows.length){
+      var shown=0, more=$('rv-more');
+      function render(){shown=Math.min(rows.length,shown+PAGE);rvList.innerHTML=rows.slice(0,shown).map(card).join('');
+        if(more){more.hidden=shown>=rows.length;more.textContent='후기 더보기 ('+shown+' / '+rows.length+')';}}
+      render(); if(more)more.addEventListener('click',render);
+      var st=rows.map(function(r){return parseInt(r[1],10);}).filter(function(n){return n>=1&&n<=5;});
+      if(st.length){$('rv-avg').textContent=(st.reduce(function(a,b){return a+b;},0)/st.length).toFixed(1);}
+      $('rv-count').textContent=rows.length;
+    }
+  }).catch(function(){});
 
   // 메뉴 탭
   var tabs=document.querySelectorAll('.tabbtn');
@@ -63,7 +63,7 @@ var RSV_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzZxWB_ahZ2S2en3eMl
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var btn = document.getElementById('rs-btn'); btn.disabled = true; btn.textContent = '보내는 중…';
-    var body = new URLSearchParams(new FormData(f)).toString();
+    var fd = new FormData(f); var oc = fd.get('occasion'); if (oc) fd.set('request', '[' + oc + '] ' + (fd.get('request') || '')); var body = new URLSearchParams(fd).toString();
     var jobs = [fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body})];
     if (RSV_SHEET_URL) jobs.push(fetch(RSV_SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body}));
     Promise.allSettled(jobs).then(function(r){

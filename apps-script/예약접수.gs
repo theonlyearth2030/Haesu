@@ -43,3 +43,18 @@ function 응답(ok) {
   return ContentService.createTextOutput(JSON.stringify({ ok: ok }))
     .setMimeType(ContentService.MimeType.JSON);
 }
+
+// 홈페이지가 '공지'·'후기' 탭을 읽어 가는 주소 (개인정보가 있는 예약 탭은 절대 내보내지 않음)
+function doGet() {
+  const ss = SpreadsheetApp.openById(시트ID);
+  const 읽기 = (탭) => {
+    const sh = ss.getSheetByName(탭);
+    if (!sh || sh.getLastRow() < 2) return [];
+    return sh.getRange(2, 1, sh.getLastRow() - 1, Math.min(sh.getLastColumn(), 5)).getDisplayValues();
+  };
+  const 공지 = 읽기('공지').filter(r => String(r[1]).trim()).slice(0, 3).map(r => [r[0], r[1]]);
+  const 후기 = 읽기('후기').filter(r => String(r[0]).trim() && String(r[2]).trim() && String(r[3] || 'Y').trim().toUpperCase() !== 'N')
+    .map(r => [r[0], r[1], r[2]]);
+  return ContentService.createTextOutput(JSON.stringify({ notice: 공지, reviews: 후기 }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
