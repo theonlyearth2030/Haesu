@@ -53,6 +53,21 @@
   if($('btn-share'))$('btn-share').addEventListener('click',function(){if(navigator.share){navigator.share({title:'해수전복 들안길 본점',text:msg,url:url}).catch(function(){});}else copy();});
 })();
 
+// 온라인 예약 · 메뉴 미리 주문
+var moItems = [].slice.call(document.querySelectorAll('.mo-item'));
+function moPicked(){ return moItems.filter(function(r){ return +r.dataset.qty > 0; }).map(function(r){ return r.dataset.name + ' ' + r.dataset.qty; }); }
+function moTotal(){ return moItems.reduce(function(s,r){ return s + (+r.dataset.qty||0) * (+r.dataset.price); }, 0); }
+(function(){
+  var box = document.getElementById('mo-box'); if (!box) return;
+  moItems.forEach(function(r){
+    r.dataset.qty = 0; var q = r.querySelector('.mo-qty');
+    function set(n){ r.dataset.qty = Math.max(0, Math.min(99, n)); q.textContent = r.dataset.qty; r.style.background = +r.dataset.qty ? '#FFF6DC' : ''; document.getElementById('mo-total').textContent = moTotal().toLocaleString() + '원'; }
+    r.querySelector('.mo-plus').addEventListener('click', function(){ set(+r.dataset.qty + 1); });
+    r.querySelector('.mo-minus').addEventListener('click', function(){ set(+r.dataset.qty - 1); });
+  });
+  document.querySelectorAll('input[name="menu_mode"]').forEach(function(x){ x.addEventListener('change', function(){ box.hidden = !(x.checked && x.value === 'pre'); if (x.value==='later' && x.checked) box.hidden = true; }); });
+})();
+
 // 홈페이지 예약 문의 → Netlify Forms(메일) + 구글시트(Apps Script)
 var RSV_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzZxWB_ahZ2S2en3eMl7sWwclBEoXynAyDJ4HsKKKl7vqTDDP1DXXrOczE-7if2WCYr/exec'; // Apps Script 웹앱 주소
 (function(){
@@ -63,7 +78,16 @@ var RSV_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzZxWB_ahZ2S2en3eMl
   f.addEventListener('submit', function(e){
     e.preventDefault();
     var btn = document.getElementById('rs-btn'); btn.disabled = true; btn.textContent = '보내는 중…';
-    var fd = new FormData(f); var oc = fd.get('occasion'); if (oc) fd.set('request', '[' + oc + '] ' + (fd.get('request') || '')); var body = new URLSearchParams(fd).toString();
+    var fd = new FormData(f), parts = [], oc = fd.get('occasion');
+    if (oc) parts.push('[' + oc + ']');
+    if (fd.get('menu_mode') === 'pre') {
+      var picked = moPicked();
+      if (!picked.length) { alert('미리 주문할 메뉴를 골라 주세요. 아니면 "가서 주문할게요"를 눌러 주세요.'); btn.disabled = false; btn.textContent = '온라인 예약 신청하기'; return; }
+      parts.push('메뉴: ' + picked.join(', ') + ' (예상 ' + moTotal().toLocaleString() + '원)');
+    } else parts.push('현장주문');
+    if ((fd.get('request') || '').trim()) parts.push('요청: ' + fd.get('request').trim());
+    fd.set('request', parts.join(' / ')); fd.delete('occasion'); fd.delete('menu_mode');
+    var body = new URLSearchParams(fd).toString();
     var jobs = [fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body})];
     if (RSV_SHEET_URL) jobs.push(fetch(RSV_SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body}));
     Promise.allSettled(jobs).then(function(r){
