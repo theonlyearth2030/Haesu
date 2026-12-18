@@ -73,3 +73,14 @@ var RSV_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzZxWB_ahZ2S2en3eMl
     });
   });
 })();
+
+// 떠 있는 예약하기 버튼 → 전화 예약 / 온라인 예약 선택
+(function(){
+  var b = document.getElementById('fab-btn'), m = document.getElementById('fab-menu');
+  if (!b || !m) return;
+  function close(){ m.hidden = true; b.setAttribute('aria-expanded','false'); }
+  b.addEventListener('click', function(e){ e.stopPropagation(); m.hidden = !m.hidden; b.setAttribute('aria-expanded', String(!m.hidden)); });
+  m.addEventListener('click', function(e){ if (e.target.closest('a')) close(); });
+  document.addEventListener('click', function(e){ if (!e.target.closest('.fabwrap')) close(); });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+})();

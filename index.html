@@ -34,14 +34,14 @@ a{color:#EFB52E}a:hover{color:#F8D068}
 .cur a,.cur button,.cur a *,.cur button *{cursor:url(/img/cursor.png) 22 18,pointer}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .fab{animation:bob 2.4s ease-in-out infinite}
-.mbar{display:none}
+.mbar{display:none}#fab-menu[hidden]{display:none!important}
 .tabbtn[aria-selected="true"]{background:#0E1A33;color:#EFB52E}.tabbtn[aria-selected="false"]{background:#F4F5F7;color:#0E1A33}
 .starpick{display:inline-flex;flex-direction:row-reverse;gap:2px}.starpick input{position:absolute;opacity:0;width:1px;height:1px}.starpick label{font-size:36px;line-height:1;color:#D5D9E0;cursor:pointer;padding:4px}.starpick input:checked~label,.starpick label:hover,.starpick label:hover~label{color:#E0A21B}.starpick input:focus-visible+label{outline:3px solid #0E1A33;border-radius:6px}
 summary::-webkit-details-marker{display:none}.story .more::after{content:"더보기 ▾"}.story[open] .more::after{content:"접기 ▴"}
 [hidden]{display:none!important}
 
 html{scroll-padding-top:96px}
-@media (max-width:760px){.topbar img{height:40px!important}.topbar>div{padding:10px 16px!important;gap:8px!important}.topnav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;gap:6px!important}.topnav a{flex:none;padding:10px 12px;border-radius:999px;background:#F4F5F7}.navcall{display:none!important}.mbar{display:flex}.fab{display:none!important}.cur{padding-bottom:84px}}
+@media (max-width:760px){.topbar img{height:40px!important}.topbar>div{padding:10px 16px!important;gap:8px!important}.topnav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;gap:6px!important}.topnav a{flex:none;padding:10px 12px;border-radius:999px;background:#F4F5F7}.navcall{display:none!important}.mbar{display:flex}.fab{display:none!important}.fabwrap{display:none!important}.cur{padding-bottom:84px}}
 @media (prefers-reduced-motion: reduce){.fab{animation:none}}
 </style>
 
@@ -336,7 +336,13 @@ html{scroll-padding-top:96px}
 
 
 
-<a href="tel:0537431415" class="fab" aria-label="전화로 예약하기 053-743-1415" style="position:fixed;right:20px;bottom:20px;z-index:40;display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 22px 6px 8px;border-radius:999px;background:#0E1A33;color:#EFB52E;font-weight:900;font-size:17px;text-decoration:none;box-shadow:0 8px 24px rgba(14,26,51,0.35)"><img src="/img/abalone128.png" alt="" style="width:52px;height:auto;display:block">예약하기</a>
+<div class="fabwrap" style="position:fixed;right:20px;bottom:20px;z-index:40;display:flex;flex-direction:column;align-items:flex-end;gap:10px">
+<div id="fab-menu" hidden style="display:flex;flex-direction:column;gap:8px;background:#FFFFFF;border-radius:18px;padding:10px;box-shadow:0 8px 24px rgba(14,26,51,0.25)">
+<a href="tel:0537431415" style="display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:12px;background:#0E1A33;color:#FFFFFF;font-weight:900;font-size:17px;text-decoration:none">📞 전화 예약 053-743-1415</a>
+<a href="#reserve" style="display:flex;align-items:center;gap:8px;min-height:52px;padding:0 20px;border-radius:12px;background:#EFB52E;color:#0E1A33;font-weight:900;font-size:17px;text-decoration:none">🗓 온라인 예약 신청</a>
+</div>
+<button type="button" id="fab-btn" class="fab" aria-expanded="false" aria-controls="fab-menu" style="display:flex;align-items:center;gap:8px;min-height:56px;padding:6px 22px 6px 8px;border-radius:999px;border:0;cursor:pointer;font-family:inherit;background:#0E1A33;color:#EFB52E;font-weight:900;font-size:17px;box-shadow:0 8px 24px rgba(14,26,51,0.35)"><img src="/img/abalone128.png" alt="" style="width:52px;height:auto;display:block">예약하기</button>
+</div>
 <nav class="mbar" aria-label="빠른 연결" style="position:fixed;left:0;right:0;bottom:0;z-index:45;background:#FFFFFF;border-top:1px solid #E3E5EA;padding:10px 12px;gap:10px">
 <a href="tel:0537431415" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:14px;background:#0E1A33;color:#FFFFFF;font-size:17px;font-weight:900;white-space:nowrap;padding:0 4px;text-decoration:none">📞 전화 예약</a>
 <a href="#reserve" style="flex:1;display:flex;align-items:center;justify-content:center;min-height:60px;border-radius:14px;background:#FFFFFF;color:#0E1A33;border:2px solid #0E1A33;box-sizing:border-box;font-size:17px;font-weight:900;white-space:nowrap;padding:0 4px;text-decoration:none">온라인 예약</a>
