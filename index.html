@@ -222,12 +222,36 @@ html{scroll-padding-top:96px}
 <div style="flex:1 1 180px;min-width:0;background:#0E1A33;color:#FFFFFF;border-radius:16px;padding:24px"><div style="font-size:16px;color:#EFB52E;font-weight:700">전체 대관</div><div style="font-size:34px;font-weight:900;margin-top:4px">가능</div></div>
 <div style="flex:1 1 180px;min-width:0;background:#0E1A33;color:#FFFFFF;border-radius:16px;padding:24px"><div style="font-size:16px;color:#EFB52E;font-weight:700">프라이빗 룸</div><div style="font-size:34px;font-weight:900;margin-top:4px">예약 가능</div></div>
 </div>
-<a href="tel:0537431415" class="btn" style="background:#0E1A33;color:#EFB52E">홀 · 룸 예약 문의</a>
+<div style="display:flex;flex-wrap:wrap;gap:12px"><a href="tel:0537431415" class="btn" style="background:#0E1A33;color:#EFB52E">📞 전화 예약</a><a href="#reserve" class="btn" style="background:#FFFFFF;color:#0E1A33;border:2px solid #0E1A33">홈페이지로 예약 문의</a></div>
 </div>
 <div style="flex:1 1 420px;min-width:0">
 <div style="font-size:16px;font-weight:800;margin-bottom:14px;color:#0E1A33">이런 자리에 좋아요</div>
 <div style="display:flex;flex-wrap:wrap;gap:10px"><span style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#FFFFFF;border:2px solid #0E1A33;font-weight:700;font-size:17px">회갑 · 칠순 · 팔순</span><span style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#FFFFFF;border:2px solid #0E1A33;font-weight:700;font-size:17px">상견례</span><span style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#FFFFFF;border:2px solid #0E1A33;font-weight:700;font-size:17px">돌잔치 · 백일</span><span style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#FFFFFF;border:2px solid #0E1A33;font-weight:700;font-size:17px">가족 모임</span><span style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#FFFFFF;border:2px solid #0E1A33;font-weight:700;font-size:17px">회사 회식 · 접대</span><span style="display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;background:#FFFFFF;border:2px solid #0E1A33;font-weight:700;font-size:17px">동창회 · 계모임</span></div>
 </div>
+</div>
+</section>
+
+<section id="reserve" style="background:#FFFFFF">
+<div style="max-width:760px;margin:0 auto;padding:88px 20px">
+<h2 class="h2">홈페이지 예약 문의</h2>
+<p style="margin:0 0 24px;font-size:18px;line-height:1.8;color:#3A3628">남겨주시면 가게에서 확인 후 <strong>전화나 문자로 예약 확정</strong>을 알려드려요. 급하시면 <a href="tel:0537431415" style="color:#A0731A;font-weight:700">053-743-1415</a>로 전화 주세요.</p>
+<form id="rsv-form" name="reserve" method="POST" data-netlify="true" netlify-honeypot="bot-field" action="/thanks.html" style="background:#F6F7F9;border:1px solid #E3E5EA;border-radius:16px;padding:28px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px">
+<input type="hidden" name="form-name" value="reserve"><p hidden><label>비워 두세요 <input name="bot-field"></label></p>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<div style="flex:1 1 200px;min-width:0"><label for="rs-name" style="display:block;font-size:16px;font-weight:700;margin-bottom:6px">이름</label><input id="rs-name" name="name" class="field" required autocomplete="name"></div>
+<div style="flex:1 1 200px;min-width:0"><label for="rs-phone" style="display:block;font-size:16px;font-weight:700;margin-bottom:6px">연락처</label><input id="rs-phone" name="phone" type="tel" class="field" required inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" pattern="[0-9\- ]{9,14}"></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+<div style="flex:1 1 180px;min-width:0"><label for="rs-date" style="display:block;font-size:16px;font-weight:700;margin-bottom:6px">날짜</label><input id="rs-date" name="date" type="date" class="field" required></div>
+<div style="flex:1 1 140px;min-width:0"><label for="rs-time" style="display:block;font-size:16px;font-weight:700;margin-bottom:6px">시간</label><select id="rs-time" name="time" class="field" required><option value="">선택</option><option value="11:30">11:30</option><option value="12:00">12:00</option><option value="12:30">12:30</option><option value="13:00">13:00</option><option value="13:30">13:30</option><option value="14:00">14:00</option><option value="14:30">14:30</option><option value="17:00">17:00</option><option value="17:30">17:30</option><option value="18:00">18:00</option><option value="18:30">18:30</option><option value="19:00">19:00</option><option value="19:30">19:30</option><option value="20:00">20:00</option><option value="20:30">20:30</option></select></div>
+<div style="flex:1 1 120px;min-width:0"><label for="rs-people" style="display:block;font-size:16px;font-weight:700;margin-bottom:6px">인원</label><select id="rs-people" name="people" class="field" required><option value="">선택</option><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option><option value="5">5명</option><option value="6">6명</option><option value="7">7명</option><option value="8">8명</option><option value="9">9명</option><option value="10">10명</option><option value="11">11명</option><option value="12">12명</option><option value="13">13명</option><option value="14">14명</option><option value="15">15명</option><option value="16">16명</option><option value="17">17명</option><option value="18">18명</option><option value="19">19명</option><option value="20">20명</option><option value="21">21명</option><option value="22">22명</option><option value="23">23명</option><option value="24">24명</option><option value="25">25명</option><option value="26">26명</option><option value="27">27명</option><option value="28">28명</option><option value="29">29명</option><option value="30">30명</option><option value="31">31명</option><option value="32">32명</option><option value="33">33명</option><option value="34">34명</option><option value="35">35명</option><option value="36">36명</option><option value="37">37명</option><option value="38">38명</option><option value="39">39명</option><option value="40">40명</option></select></div>
+</div>
+<div><label for="rs-req" style="display:block;font-size:16px;font-weight:700;margin-bottom:6px">요청사항 <span style="font-weight:400;color:#6A6458">(선택)</span></label><textarea id="rs-req" name="request" class="field" rows="3" placeholder="예: 룸 희망, 아기의자 1개, 메뉴 미리 주문 등"></textarea></div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.6;color:#3A3628"><input type="checkbox" name="agree" value="동의" required style="width:22px;height:22px;flex:none;margin-top:2px"><span><strong>개인정보 수집·이용 동의 (필수)</strong><br>수집 항목: 이름, 연락처 · 목적: 예약 확인 및 안내 · 보관: 방문일로부터 1년 후 삭제</span></label>
+<button type="submit" id="rs-btn" class="btn" style="background:#0E1A33;color:#EFB52E;min-height:56px;font-size:18px">예약 문의 보내기</button>
+<p id="rs-done" role="status" hidden style="margin:0;padding:16px;border-radius:12px;background:#FFF6DC;font-size:17px;font-weight:700;line-height:1.6;color:#0E1A33">예약 문의가 접수됐어요. 가게에서 확인 후 전화나 문자로 확정 안내드릴게요. 감사합니다!</p>
+<p id="rs-err" role="alert" hidden style="margin:0;font-size:16px;color:#B3261E;font-weight:700">전송이 안 됐어요. 053-743-1415로 전화 부탁드려요.</p>
+</form>
 </div>
 </section>
 

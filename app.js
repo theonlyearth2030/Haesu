@@ -52,3 +52,24 @@
   if($('btn-copy'))$('btn-copy').addEventListener('click',copy);
   if($('btn-share'))$('btn-share').addEventListener('click',function(){if(navigator.share){navigator.share({title:'해수전복 들안길 본점',text:msg,url:url}).catch(function(){});}else copy();});
 })();
+
+// 홈페이지 예약 문의 → Netlify Forms(메일) + 구글시트(Apps Script)
+var RSV_SHEET_URL = ''; // Apps Script 웹앱 주소
+(function(){
+  var f = document.getElementById('rsv-form'); if(!f) return;
+  var d = document.getElementById('rs-date');
+  var t = new Date(); t.setMinutes(t.getMinutes()-t.getTimezoneOffset());
+  d.min = t.toISOString().slice(0,10);
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    var btn = document.getElementById('rs-btn'); btn.disabled = true; btn.textContent = '보내는 중…';
+    var body = new URLSearchParams(new FormData(f)).toString();
+    var jobs = [fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body})];
+    if (RSV_SHEET_URL) jobs.push(fetch(RSV_SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body}));
+    Promise.allSettled(jobs).then(function(r){
+      var ok = r.some(function(x){ return x.status === 'fulfilled' && (x.value.type === 'opaque' || x.value.ok); });
+      if (ok) { f.querySelectorAll('input,select,textarea,button').forEach(function(el){ el.disabled = true; }); btn.hidden = true; document.getElementById('rs-done').hidden = false; }
+      else { btn.disabled = false; btn.textContent = '예약 문의 보내기'; document.getElementById('rs-err').hidden = false; }
+    });
+  });
+})();
