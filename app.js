@@ -69,7 +69,7 @@ var RSV_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzZxWB_ahZ2S2en3eMl
     Promise.allSettled(jobs).then(function(r){
       var ok = r.some(function(x){ return x.status === 'fulfilled' && (x.value.type === 'opaque' || x.value.ok); });
       if (ok) { f.querySelectorAll('input,select,textarea,button').forEach(function(el){ el.disabled = true; }); btn.hidden = true; document.getElementById('rs-done').hidden = false; }
-      else { btn.disabled = false; btn.textContent = '예약 문의 보내기'; document.getElementById('rs-err').hidden = false; }
+      else { btn.disabled = false; btn.textContent = '온라인 예약 신청하기'; document.getElementById('rs-err').hidden = false; }
     });
   });
 })();
