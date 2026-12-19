@@ -14,7 +14,7 @@
     if(notice&&list){
       var ns=(d.notice||[]).filter(function(r){return r[1]&&String(r[1]).trim();}).slice(0,3);
       if(!ns.length){notice.hidden=true;}
-      else list.innerHTML=ns.map(function(r){var t=String(r[0]||'').trim();return '<li style="font-size:17px;line-height:1.6">'+(t?'<strong style="color:#EFB52E;margin-right:10px">'+esc(t)+'</strong>':'')+esc(String(r[1]).trim())+'</li>';}).join('');
+      else list.innerHTML=ns.map(function(r){var t=String(r[0]||'').trim();return '<li style="font-size:17px;line-height:1.6">'+(t?'<strong class="nd" style="margin-right:10px">'+esc(t)+'</strong>':'')+esc(String(r[1]).trim())+'</li>';}).join('');
     }
     var rows=d.reviews||[];
     if(rvList&&rows.length){
