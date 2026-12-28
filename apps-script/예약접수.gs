@@ -23,7 +23,7 @@ function doPost(e) {
     const 줄 = 마지막 + 2;
     const 오늘 = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd');
     sh.getRange(줄, 1, 1, 9).setValues([[
-      오늘, '웹', p.date, 자르기(p.time, 5), Number(p.people) || 자르기(p.people, 5),
+      오늘, '온라인', p.date, 자르기(p.time, 5), Number(p.people) || 자르기(p.people, 5),
       자르기(p.name, 30), 자르기(p.phone, 20), 자르기(p.request, 300), '문의접수'
     ]]);
   } finally {
