@@ -54,6 +54,11 @@ summary::-webkit-details-marker{display:none}.story .more::after{content:"더보
 html{scroll-padding-top:96px}
 @media (max-width:760px){.topbar img{height:40px!important}.topbar>div{padding:10px 16px!important;gap:8px!important}.topnav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;gap:6px!important}.topnav a{flex:none;padding:10px 12px;border-radius:999px;background:#F4F5F7}.navcall{display:none!important}.mbar{display:flex}.fab{display:none!important}.fabwrap{display:none!important}.cur{padding-bottom:84px}}
 @media (prefers-reduced-motion: reduce){.fab{animation:none}}
+.navwrap{position:relative;width:100%}.navmore{display:none}
+@media (max-width:760px){.navwrap .topnav{padding-right:44px;scrollbar-width:none}.navwrap .topnav::-webkit-scrollbar{display:none}
+.navmore{display:flex;align-items:center;justify-content:flex-end;position:absolute;right:0;top:0;bottom:0;width:64px;padding-right:2px;border:0;background:linear-gradient(to right,rgba(255,255,255,0),#fff 55%);cursor:pointer;transition:opacity .25s}
+.navmore span{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#EFB52E;color:#0E1A33;font-size:22px;font-weight:800;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.navwrap.end .navmore{opacity:0;pointer-events:none}}
 </style>
 
 <style>
@@ -87,7 +92,7 @@ html{scroll-padding-top:96px}
 <header class="topbar" style="position:sticky;top:0;z-index:50;background:#FFFFFF;color:#0E1A33;border-bottom:1px solid #E3E5EA;box-shadow:none">
 <div style="max-width:1200px;margin:0 auto;padding:14px 24px 10px;display:flex;flex-direction:column;align-items:center;gap:10px">
 <a href="/" aria-label="해수전복 들안길 본점 홈" style="display:flex;align-items:center;text-decoration:none"><img src="/img/logo.png" alt="해수전복 들안길 본점" style="height:52px;width:auto;display:block"></a>
-<nav class="topnav" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px;font-size:16px;font-weight:700">
+<div class="navwrap"><nav class="topnav" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:28px;font-size:16px;font-weight:700">
 <a href="/#menu" style="color:#0E1A33;text-decoration:none">메뉴</a>
 <a href="/#party" style="color:#0E1A33;text-decoration:none">모임·룸</a>
 <a href="/#review" style="color:#0E1A33;text-decoration:none">후기</a>
@@ -96,7 +101,7 @@ html{scroll-padding-top:96px}
 <a href="/story.html" style="color:#0E1A33;text-decoration:none">이야기</a>
 <a href="/#reserve" style="color:#0E1A33;text-decoration:none">온라인 예약</a>
 <a href="tel:0537431415" class="btn navcall" style="min-height:40px;padding:0 16px;font-size:15px;background:#EFB52E;color:#0E1A33">전화 예약 053-743-1415</a>
-</nav>
+</nav><button type="button" class="navmore" aria-label="메뉴 더 보기"><span aria-hidden="true">›</span></button></div><script>(function(){var w=document.currentScript.previousElementSibling,n=w.querySelector('.topnav'),b=w.querySelector('.navmore');function u(){w.classList.toggle('end',n.scrollLeft+n.clientWidth>=n.scrollWidth-6)}n.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);b.addEventListener('click',function(){n.scrollBy({left:n.clientWidth*0.7,behavior:'smooth'})});u();if(n.scrollWidth>n.clientWidth+6){setTimeout(function(){n.scrollTo({left:60,behavior:'smooth'});setTimeout(function(){n.scrollTo({left:0,behavior:'smooth'})},700)},900)}})();</script>
 </div>
 </header>
 <main>
