@@ -88,7 +88,7 @@ var RSV_SHEET_URL = 'https://script.google.com/macros/s/AKfycbzZxWB_ahZ2S2en3eMl
     if ((fd.get('request') || '').trim()) parts.push('요청: ' + fd.get('request').trim());
     fd.set('request', parts.join(' / ')); fd.delete('occasion'); fd.delete('menu_mode');
     var body = new URLSearchParams(fd).toString();
-    var jobs = [fetch('/', {method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body})];
+    var jobs = [];
     if (RSV_SHEET_URL) jobs.push(fetch(RSV_SHEET_URL, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body: body}));
     Promise.allSettled(jobs).then(function(r){
       var ok = r.some(function(x){ return x.status === 'fulfilled' && (x.value.type === 'opaque' || x.value.ok); });
