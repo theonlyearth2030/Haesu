@@ -55,7 +55,7 @@ html{scroll-padding-top:96px}
 @media (max-width:760px){.topbar img{height:40px!important}.topbar>div{padding:10px 16px!important;gap:8px!important}.topnav{flex-wrap:nowrap!important;overflow-x:auto;width:100%;gap:6px!important}.topnav a{flex:none;padding:10px 12px;border-radius:999px;background:#F4F5F7}.navcall{display:none!important}.mbar{display:flex}.fab{display:none!important}.fabwrap{display:none!important}.cur{padding-bottom:84px}}
 @media (prefers-reduced-motion: reduce){.fab{animation:none}}
 .navwrap{position:relative;width:100%}.navmore{display:none}
-@media (max-width:760px){.navwrap .topnav{padding-right:44px;scrollbar-width:none}.navwrap .topnav::-webkit-scrollbar{display:none}
+@media (max-width:760px){.navwrap{overflow:hidden}.navwrap .topnav{box-sizing:border-box;max-width:100%;padding-right:44px;scrollbar-width:none}.navwrap .topnav::-webkit-scrollbar{display:none}
 .navmore{display:flex;align-items:center;justify-content:flex-end;position:absolute;right:0;top:0;bottom:0;width:64px;padding-right:2px;border:0;background:linear-gradient(to right,rgba(255,255,255,0),#fff 55%);cursor:pointer;transition:opacity .25s}
 .navmore span{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#EFB52E;color:#0E1A33;font-size:22px;font-weight:800;line-height:1;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .navwrap.end .navmore{opacity:0;pointer-events:none}}
