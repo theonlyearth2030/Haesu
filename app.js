@@ -23,8 +23,8 @@
         if(more){more.hidden=shown>=rows.length;more.textContent='후기 더보기 ('+shown+' / '+rows.length+')';}}
       render(); if(more)more.addEventListener('click',render);
       var st=rows.map(function(r){return parseInt(r[1],10);}).filter(function(n){return n>=1&&n<=5;});
-      if(st.length){$('rv-avg').textContent=(st.reduce(function(a,b){return a+b;},0)/st.length).toFixed(1);}
-      $('rv-count').textContent=rows.length;
+      if(st.length){$('rv-avgwrap').hidden=false;$('rv-avg').textContent=(st.reduce(function(a,b){return a+b;},0)/st.length).toFixed(1);}
+      $('rv-count').textContent=rows.length;$('rv-sum').style.visibility='visible';
     }
   }).catch(function(){});
 
